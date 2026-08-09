@@ -14,3 +14,7 @@ python todo.py rm 1
 ## Author
 
 Hanaan Mir
+
+## License
+
+MIT
