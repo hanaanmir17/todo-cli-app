@@ -14,13 +14,22 @@ def add(text):
   todos.append({"text": text, "done": False})
   save_todos(todos)
   print(f"Added: {text}")
+def task_exists(todos, index):
+  if 1 <= index <= len(todos):
+    return True
+  print(f"No task #{index}")
+  return False
 def done(index):
   todos = load_todos()
+  if not task_exists(todos, index):
+    return
   todos[index - 1]["done"] = True
   save_todos(todos)
   print(f"Marked #{index} as done")
 def remove(index):
   todos = load_todos()
+  if not task_exists(todos, index):
+    return
   removed = todos.pop(index - 1)
   save_todos(todos)
   print(f"Removed: {removed['text']}")
@@ -39,10 +48,16 @@ def main():
   command = sys.argv[1]
   if command == "add" and len(sys.argv) > 2:
     add(" ".join(sys.argv[2:]))
-  elif command == "done" and len(sys.argv) > 2:
-    done(int(sys.argv[2]))
-  elif command == "rm" and len(sys.argv) > 2:
-    remove(int(sys.argv[2]))
+  elif command in ("done", "rm") and len(sys.argv) > 2:
+    try:
+      index = int(sys.argv[2])
+    except ValueError:
+      print(f"'{sys.argv[2]}' is not a task number")
+      return
+    if command == "done":
+      done(index)
+    else:
+      remove(index)
   elif command == "list":
     list_todos()
   else:
